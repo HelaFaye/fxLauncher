@@ -27,3 +27,13 @@ fxLauncher is a planned Casio fx-CG50 launcher and ESP32-S3 storage interface. T
 - Use host tests and simulators for page reader, framing, cache, resume, and decompression logic. Use `qemu_esp32` for ESP32-S3 firmware boot/peripheral tests when firmware exists and the needed peripherals are modeled.
 - Build calculator add-ins with fxSDK/Gint and verify on fx-CG50 hardware or a validated emulator. A host build does not prove SH-4A ABI, RAM budget, storage timing, or serial-port behavior.
 - Preserve RAM limits and make every preload/cache policy measurable. Record exact image size, page counts, cache state, and read/decompression timing; do not claim planned features are implemented.
+
+## Regular upstream and dependency review
+
+This calculator/ESP32 project depends on fxSDK/Gint and has a shared protocol/client relationship with Project Picori.
+- At the start of work touching an integration, check the authoritative upstream repository, supported development branch, recent commits, tags/releases, changelog, and relevant security advisories.
+- While the integration remains active, repeat this review at least monthly and before releases or major integration milestones. Record the review date, exact upstream refs/versions, relevant changes, and whether each was adopted, deferred, or rejected with a reason.
+- Check for upstream fixes to known local issues, API/ABI changes, compatibility breaks, and security fixes. Do not assume a locally pinned version is current merely because it builds.
+- Compare changes before adopting them. Prefer narrow, reproducible updates or backports over blind merges. Preserve local modifications, patch provenance, hashes, attribution, and license notices.
+- Run the upstream component's applicable tests and this repository's integration tests after updates. Keep version pins when a newer revision is not yet validated, and explain why.
+- Contribute generally useful fixes to the project that owns the defect when appropriate; link the upstream issue, PR, or commit in the local progress/handoff record.
