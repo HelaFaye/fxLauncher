@@ -1,0 +1,29 @@
+# Agent Instructions
+
+## Working method
+- Read this file, the README, contribution/build instructions, and relevant source before editing. Trace the actual call path and data flow; do not infer behavior from filenames or old notes alone.
+- Check the current branch, worktree status, diff, remotes, and submodules before changing anything. Preserve existing user edits and uncommitted work; never reset, clean, force-push, or overwrite it to make a task easier.
+- Make small, reviewable changes. Prefer short sequential shell commands whose failures remain visible; do not use `set -e`, `exec`, or `exit` to bundle multi-step work.
+- Distinguish implemented behavior from plans, guesses, and unverified device behavior.
+
+## Plans, progress, and handoffs
+- For substantial or multi-step work, keep the repository's plan, progress log, and engineering handoff current. Read them before work, update them as decisions or evidence change, and update relevant documents at the end of each work session.
+- Record what changed, why, exact verification performed (commands and CI run links when available), results, remaining gaps, and next actionable steps. Do not mark work complete merely because code was written.
+- Reuse the existing documentation structure. Create a new plan/progress/handoff document only when the work warrants a durable record; avoid duplicate or stale status documents.
+
+## Verification and claims
+- Before claiming success, inspect the diff and run the narrowest relevant tests, then broader build/integration checks affected by the change. Check formatting, generated outputs, and CI results where applicable.
+- Add deterministic regression tests for bugs. Prefer fixtures and mocks; do not turn a test into a destructive or live-device operation.
+- State exactly what passed, what failed, what was skipped, and what remains unverified. A host test, mock, or emulator result is not proof of physical-device behavior.
+
+## Automation and upstream work
+- Put repeatable, deterministic checks in CI when practical, extending existing workflows rather than adding redundant jobs.
+- When a change fixes an upstream defect, inspect the current upstream implementation and contribution rules. Keep local changes separable, preserve attribution and license notices, and send a focused upstream fix or backport when useful. Do not blindly merge upstream or overwrite project-specific work.
+
+## Project-specific guidance
+fxLauncher is a planned Casio fx-CG50 launcher and ESP32-S3 storage interface. The current repository README marks the link library host-tested while the calculator add-in and ESP32-S3 firmware remain planned.
+
+- Read the top-level README and `lib/cglink/README.md` before changing the page-pak reader, framing, deflate decoder, page cache, or future firmware protocol. Keep the three components on a single explicit protocol version and update the paired Project Picori plan when interfaces change.
+- Use host tests and simulators for page reader, framing, cache, resume, and decompression logic. Use `qemu_esp32` for ESP32-S3 firmware boot/peripheral tests when firmware exists and the needed peripherals are modeled.
+- Build calculator add-ins with fxSDK/Gint and verify on fx-CG50 hardware or a validated emulator. A host build does not prove SH-4A ABI, RAM budget, storage timing, or serial-port behavior.
+- Preserve RAM limits and make every preload/cache policy measurable. Record exact image size, page counts, cache state, and read/decompression timing; do not claim planned features are implemented.
